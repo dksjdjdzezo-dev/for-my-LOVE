@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Ivana</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html { height: 100%; margin: 0; font-family: 'Georgia', serif; overflow: hidden; background-color: #000; }
+
+        /* Video Background Settings */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            filter: brightness(40%) contrast(110%);
+            z-index: -1;
+            object-fit: cover;
+        }
+
+        /* Gmail Notification */
+        #gmail-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px 20px;
+            border-radius: 30px;
+            text-align: center;
+            width: 85%;
+            max-width: 350px;
+            box-shadow: 0 0 50px rgba(255, 77, 109, 0.4);
+            z-index: 100;
+        }
+
+        .gmail-icon { width: 60px; margin-bottom: 20px; }
+
+        /* Romantic Message Screen */
+        #love-screen {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1.5s;
+        }
+
+        .glass-card {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            border-radius: 25px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 95%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 { font-size: 2.2rem; margin-bottom: 15px; color: #ffccd5; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .love-text { font-size: 1.15rem; line-height: 1.8; text-align: center; }
+
+        /* Buttons */
+        .btn-box { margin-top: 30px; position: relative; width: 100%; min-height: 100px; }
+        button {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        #yes-btn { background: #ff4d6d; color: white; }
+        #no-btn { background: #6c757d; color: white; position: absolute; transition: 0.15s ease-out; }
+
+        #final-screen { display: none; text-align: center; color: white; }
+        .heart-float { position: absolute; font-size: 20px; color: #ff4d6d; animation: float 4s infinite linear; opacity: 0; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <video id="bg-video" loop playsinline>
+        <source src="https://dl.dropboxusercontent.com/scl/fi/mf3jnqgd3n5ypfgdqta9m/aaaaaa.mp4?rlkey=w6vz0360qxy5jrev7ezuvkqac" type="video/mp4">
+    </video>
+
+    <div id="gmail-container" onclick="openMessage()">
+        <img class="gmail-icon" src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg">
+        <h2 style="margin:0; color: #333;">1 Private Message</h2>
+        <p style="color: #666;">For Ivana's eyes only ❤️</p>
+        <p style="color: #ff4d6d; font-weight: bold; margin-top: 15px; animation: pulse 1s infinite;">Tap to Unlock</p>
+    </div>
+
+    <div id="love-screen">
+        <div class="glass-card">
+            <h1>Ivana... ❤️</h1>
+            <div class="love-text">
+                <p>Since the day we met, my life has been a million times brighter. Every song I hear, especially this one, reminds me of you.</p>
+                <p>Distance is hard, but loving you is the easiest thing I've ever done. You are my beautiful "Love Story," and I can't wait to see you again.</p>
+                <p>I want to spend every Valentine's Day with you for the rest of my life.</p>
+                <p style="font-size: 1.5rem; margin-top: 20px;"><strong>Will you be my Valentine?</strong></p>
+            </div>
+            <div class="btn-box">
+                <button id="yes-btn" onclick="sayYes()">YES!</button>
+                <button id="no-btn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="final-screen">
+        <h1 style="font-size: 5rem;">💖</h1>
+        <h1>SHE SAID YES!</h1>
+        <p style="font-size: 1.5rem;">I love you more than everything, Ivana.</p>
+    </div>
+
+    <script>
+        const video = document.getElementById('bg-video');
+        
+        function openMessage() {
+            video.play();
+            document.getElementById('gmail-container').style.display = 'none';
+            const screen = document.getElementById('love-screen');
+            screen.style.display = 'flex';
+            setTimeout(() => screen.style.opacity = '1', 50);
+            createHearts();
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('no-btn');
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 150);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function sayYes() {
+            document.getElementById('love-screen').style.display = 'none';
+            document.getElementById('final-screen').style.display = 'block';
+            document.getElementById('final-screen').style.opacity = '1';
+        }
+
+        function createHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-float';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
